@@ -1,0 +1,12 @@
+# -------- Build Stage --------
+FROM maven:3.9.6-eclipse-temurin-17 AS builder
+WORKDIR /discountCalculationEngine
+COPY . .
+RUN mvn clean package -DskipTests
+
+# -------- Run Stage --------
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /discountCalculationEngine
+COPY --from=builder /discountCalculationEngine/target/*.jar discountCalculationEngine.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","discountCalculationEngine.jar"]

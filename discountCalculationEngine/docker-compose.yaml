@@ -1,0 +1,36 @@
+version: '1.0'
+
+services:
+
+  mysql:
+    image: mysql:latest
+    container_name: discountcalculationengine-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: discount_calculation_engine
+      MYSQL_USER: soomanuser
+      MYSQL_PASSWORD: sooman123
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  app:
+    build: .
+    container_name: discountcalculationengine-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/discount_calculation_engine
+      SPRING_DATASOURCE_USERNAME: soomanuser
+      SPRING_DATASOURCE_PASSWORD: sooman123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    restart: always

@@ -1,0 +1,28 @@
+{
+  "customerTierDiscount": {
+    "SILVER": 5,
+    "GOLD": 10,
+    "excludedCategories": ["GROCERY"]
+  },
+  "categoryPromotion": {
+    "ELECTRONICS": {
+      "minSubtotal": 50000,
+      "discountPercent": 7
+    },
+    "FASHION": {
+      "minQuantity": 2,
+      "discountPercent": 15
+    }
+  },
+  "coupon": {
+    "WELCOME10": {
+      "discountPercent": 10,
+      "maxDiscount": 2000
+    }
+  },
+  "paymentMethod": {
+    "WALLET": {
+      "flatDiscount": 100
+    }
+  }
+}
